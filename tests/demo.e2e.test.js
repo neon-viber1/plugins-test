@@ -118,6 +118,17 @@ const server = http.createServer((q, s) => {
   await page.click('.site-nav a[href="pricing.html"]', { noWaitAfter: true });
   await page.waitForURL('**/pricing.html');
 
+  // reset during the triage delay cancels the pending triage
+  await page.goto(url);
+  await page.click('#reset-btn');
+  await page.click('#triage-btn');
+  await page.click('#reset-btn');
+  await page.waitForTimeout(900);
+  assert.strictEqual(await page.textContent('#triage-btn'), 'Run smart triage');
+  assert.ok(await page.isEnabled('#triage-btn'));
+  assert.ok((await page.textContent('#live')).startsWith('Demo reset'), 'live region keeps reset message');
+  assert.strictEqual(await page.evaluate(() => localStorage.length), 0, 'nothing saved');
+
   assert.deepStrictEqual(logs, [], 'console errors');
   await browser.close(); server.close();
   console.log('demo e2e: ALL PASSED');

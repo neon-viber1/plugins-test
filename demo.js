@@ -251,6 +251,9 @@
   });
 
   resetBtn.addEventListener('click', function () {
+    if (timer) { clearTimeout(timer); timer = null; }
+    triageBtn.disabled = false;
+    triageBtn.textContent = 'Run smart triage';
     board = createBoard();
     activeTab = 'todo';
     clearSaved();
