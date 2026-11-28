@@ -4,7 +4,7 @@ const assert = require('node:assert');
 let chromium;
 try { ({ chromium } = require('playwright')); }
 catch { ({ chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright')); }
-const url = process.argv[2] || 'http://localhost:8000/index.html';
+const url = process.argv[2] || 'http://localhost:8000/join.html';
 
 (async () => {
   const browser = await chromium.launch();
