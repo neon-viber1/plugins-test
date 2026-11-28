@@ -2,7 +2,11 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
-const pages = ['index.html', 'features.html', 'pricing.html', 'join.html'];
+const slugs = ['live-boards', 'smart-triage', 'release-notes', 'integrations', 'roles-and-access', 'audit-log'];
+const pages = ['index.html', 'features.html', 'demo.html', 'pricing.html', 'join.html', 'feature.html?f=live-boards'];
+const detailPages = slugs.map(s => 'feature.html?f=' + s);
+const allPages = [...new Set([...pages, ...detailPages])];
+const html = f => f.split('?')[0];
 const shotDir = process.env.SHOTS;
 let failed = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed++; };
@@ -12,6 +16,76 @@ const server = http.createServer((q, s) => {
   fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); s.end(); } else {
     s.writeHead(200, { 'content-type': { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }[path.extname(f)] }); s.end(d); } });
 });
+const D = require('../features-data.js');
+async function detailChecks(browser, base) {
+  const cardsPage = await browser.newPage(); await cardsPage.goto(base + 'features.html');
+  const hrefs = await cardsPage.$$eval('a.feature', a => a.map(x => x.getAttribute('href')));
+  ok(JSON.stringify(hrefs) === JSON.stringify(detailPages), 'six feature cards link to detail pages ' + hrefs);
+  await cardsPage.focus('a.feature'); ok(await cardsPage.evaluate(() => document.activeElement.classList.contains('feature')), 'feature cards are keyboard focusable');
+  await cardsPage.close();
+  for (const slug of slugs) {
+    const f = D[slug]; const pg = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await pg.goto(base + 'feature.html?f=' + slug);
+    ok(await pg.title() === f.title + ' · Orbit', `${slug} title ` + await pg.title());
+    ok(await pg.$eval('h1', e => e.textContent) === f.title, `${slug} h1`);
+    ok(await pg.$eval('.detail-hero .lead', e => e.textContent) === f.lead, `${slug} lead`);
+    ok(await pg.$eval('.breadcrumb a', e => e.getAttribute('href') + e.textContent) === 'features.htmlFeatures', `${slug} breadcrumb`);
+    ok(JSON.stringify(await pg.$$eval('.step h3', e => e.map(x => x.textContent))) === JSON.stringify(f.steps.map(s => s.title)), `${slug} steps`);
+    ok(JSON.stringify(await pg.$$eval('.faq-question span:first-child', e => e.map(x => x.textContent))) === JSON.stringify(f.questions.map(q => q.question)), `${slug} questions`);
+    const rel = await pg.$$eval('a.related', a => a.map(x => x.getAttribute('href') + '|' + x.querySelector('h3').textContent));
+    ok(JSON.stringify(rel) === JSON.stringify(f.related.map(r => 'feature.html?f=' + r + '|' + D[r].title)), `${slug} related ${rel}`);
+    // accordion
+    const state = async () => pg.$$eval('.faq-question', b => b.map(x => x.getAttribute('aria-expanded') + x.querySelector('.faq-icon').textContent));
+    ok(JSON.stringify(await state()) === JSON.stringify(['true−', 'false+', 'false+']), `${slug} first question open`);
+    ok(await pg.$$eval('.faq-question', b => b.every(x => document.getElementById(x.getAttribute('aria-controls')))), `${slug} aria-controls resolve`);
+    await pg.click('.faq-question >> nth=1');
+    ok(JSON.stringify(await state()) === JSON.stringify(['false+', 'true−', 'false+']), `${slug} one open at a time`);
+    ok(await pg.isVisible('#faq-a1') && !await pg.isVisible('#faq-a0'), `${slug} answer shown only for open row`);
+    ok(await pg.$eval('#faq-a1', e => e.textContent) === f.questions[1].answer, `${slug} answer text`);
+    ok(!await pg.isVisible('.sticky-join'), `${slug}@1280 no sticky bar`);
+    ok(!await pg.isVisible('.menu-toggle'), `${slug}@1280 no menu button`);
+    await pg.close();
+  }
+  // related link navigates
+  let pg = await browser.newPage(); await pg.goto(base + 'feature.html?f=live-boards');
+  await pg.click('a.related >> nth=0'); ok(await pg.title() === 'Smart triage · Orbit', 'related link opens its page');
+  await pg.close();
+  // not found
+  for (const q of ['?f=nope', '', '?f=constructor']) {
+    pg = await browser.newPage(); await pg.goto(base + 'feature.html' + q);
+    ok(await pg.title() === "We couldn't find that feature", 'not found title ' + q);
+    ok(await pg.$eval('h1', e => e.textContent) === "We couldn't find that feature" && await pg.$eval('main a', e => e.getAttribute('href')) === 'features.html' && await pg.$$eval('.faq-question', e => e.length) === 0, 'not found content ' + q);
+    await pg.close();
+  }
+  // mobile menu + sticky bar
+  for (const p of ['feature.html?f=audit-log', 'index.html']) {
+    pg = await browser.newPage({ viewport: { width: 360, height: 700 } }); await pg.goto(base + p);
+    const expanded = () => pg.getAttribute('.menu-toggle', 'aria-expanded');
+    ok(await pg.isVisible('.menu-toggle') && !await pg.isVisible('.site-nav a'), `${p}@360 menu button shown, links hidden`);
+    ok(await expanded() === 'false', `${p} collapsed`);
+    await pg.click('.menu-toggle');
+    ok(await expanded() === 'true' && await pg.isVisible('.site-nav a >> text=Demo'), `${p} menu opens`);
+    if (shotDir && p === 'index.html') await pg.screenshot({ path: shotDir + '/menu-open-360.png' });
+    await pg.keyboard.press('Escape');
+    ok(await expanded() === 'false' && !await pg.isVisible('.site-nav a') && await pg.evaluate(() => document.activeElement.className) === 'menu-toggle', `${p} Escape closes and refocuses button`);
+    await pg.focus('.menu-toggle'); await pg.keyboard.press('Enter');
+    ok(await expanded() === 'true', `${p} keyboard opens`);
+    await pg.click('.site-nav a >> text=Pricing');
+    await pg.waitForURL('**/pricing.html');
+    await pg.close();
+  }
+  pg = await browser.newPage({ viewport: { width: 360, height: 700 } }); await pg.goto(base + 'feature.html?f=audit-log');
+  await pg.click('.menu-toggle'); await pg.evaluate(() => document.querySelectorAll('.site-nav a').forEach(a => a.addEventListener('click', e => e.preventDefault())));
+  await pg.click('.site-nav a >> text=Features');
+  ok(await pg.getAttribute('.menu-toggle', 'aria-expanded') === 'false', 'choosing a link closes the menu');
+  ok(await pg.isVisible('.sticky-join'), 'sticky bar visible @360');
+  const pos = await pg.$eval('.sticky-join', e => getComputedStyle(e).position);
+  ok(pos === 'fixed', 'sticky bar fixed');
+  await pg.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const gap = await pg.evaluate(() => document.querySelector('.cta-band').getBoundingClientRect().bottom - document.querySelector('.sticky-join').getBoundingClientRect().top);
+  ok(gap <= 0, 'sticky bar does not cover last content (' + gap + ')');
+  await pg.close();
+}
 (async () => {
   await new Promise(r => server.listen(0, r));
   const base = 'http://127.0.0.1:' + server.address().port + '/';
@@ -26,7 +100,7 @@ const server = http.createServer((q, s) => {
   let headers = new Set();
   for (const w of [1280, 360]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
-    for (const p of pages) {
+    for (const p of allPages) {
       const pg = await ctx.newPage(); const errs = [];
       pg.on('console', m => m.type() === 'error' && errs.push(m.text())); pg.on('pageerror', e => errs.push(String(e)));
       await pg.goto(base + p);
@@ -36,15 +110,15 @@ const server = http.createServer((q, s) => {
       if (w === 1280) {
         headers.add(await pg.$eval('.site-header', h => h.innerHTML.replace(/\s*class="active" aria-current="page"/g, '').replace(/\s+/g, ' ')));
         const act = await pg.$$eval('.site-nav a[aria-current=page]', a => a.map(x => x.textContent));
-        ok(act.length === 1 && act[0] === { 'index.html': 'Home', 'features.html': 'Features', 'pricing.html': 'Pricing', 'join.html': '' }[p] || (p === 'join.html' && act.length === 0), `${p} active link: ${act}`);
+        ok(act.length === 1 && act[0] === { 'index.html': 'Home', 'features.html': 'Features', 'demo.html': 'Demo', 'pricing.html': 'Pricing', 'join.html': '', 'feature.html': 'Features' }[html(p)] || (p === 'join.html' && act.length === 0), `${p} active link: ${act}`);
         if (act.length) ok(await pg.$eval('.site-nav a.active', a => getComputedStyle(a).color) === 'rgb(31, 111, 91)', `${p} active link primary colour`);
         const hrefs = await pg.$$eval('a', as => as.filter(a => a.textContent.trim() === 'Join the beta').map(a => a.getAttribute('href')));
         ok(hrefs.length > 0 && hrefs.every(h => h === 'join.html'), `${p} Join the beta hrefs ${hrefs}`);
         // internal links resolve
         for (const h of await pg.$$eval('a[href]', as => as.map(a => a.getAttribute('href')).filter(h => !h.startsWith('mailto:'))))
-          ok(pages.includes(h), `${p} link ${h} resolves`);
+          ok(pages.includes(h) || detailPages.includes(h) || h === 'features.html', `${p} link ${h} resolves`);
       }
-      if (shotDir) await pg.screenshot({ path: `${shotDir}/${p.replace('.html', '')}-${w}.png`, fullPage: true });
+      if (shotDir) await pg.screenshot({ path: `${shotDir}/${p.replace('.html', '').replace('?f=', '-')}-${w}.png`, fullPage: true });
       if (w === 1280 && p === 'features.html') {
         ok(await pg.$$eval('.feature', e => e.length) === 6, 'six feature cards');
         const ys = await pg.$$eval('.feature', e => e.map(x => Math.round(x.getBoundingClientRect().top)));
@@ -64,6 +138,7 @@ const server = http.createServer((q, s) => {
     await ctx.close();
   }
   ok(headers.size === 1, 'header identical across pages');
+  await detailChecks(browser, base);
 
   // join form
   const pg = await browser.newPage(); await pg.goto(base + 'join.html');
