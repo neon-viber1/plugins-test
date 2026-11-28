@@ -1,6 +1,10 @@
 # Orbit beta signup card
 
-Four static pages (`index.html`, `features.html`, `pricing.html`, `join.html`) sharing one header and `styles.css`; `script.js` powers the signup card on `join.html`. No build step or dependencies.
+Static pages (`index.html`, `features.html`, `feature.html`, `demo.html`, `pricing.html`, `join.html`) sharing one header and `styles.css`; `script.js` powers the signup card on `join.html`. No build step or dependencies.
+
+- `feature.html?f=<slug>` shows one feature (for example `feature.html?f=live-boards`). Content lives in `features-data.js`; adding a feature means adding one entry there. `feature.js` renders it.
+- `nav.js` powers the Menu button in the header below 640px (Escape and choosing a link close it).
+- `demo.html` is a placeholder until the Demo page (ORBIT-SITE-REQ-22) lands.
 
 Open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000 (signup card at `/join.html`).
 
@@ -11,6 +15,6 @@ Sources: Notion "Orbit beta signup card — requirements" (ORBIT-REQ-7) and Figm
 
 ## Tests
 
-- `node --test tests/validate.test.js` — unit tests for `validateEmail`.
+- `node --test tests/validate.test.js tests/features-data.test.js` — unit tests for `validateEmail` and the feature data.
 - `node tests/e2e.test.js` — browser test of the signup card (needs Playwright and the site served on port 8000).
-- `node tests/check.js` — site-wide checks: header, tokens, links, grids, overflow, join form (needs Playwright; serves the repo itself).
+- `node tests/check.js` — site-wide checks: header, tokens, links, grids, overflow, feature detail pages, mobile menu, join form (needs Playwright; serves the repo itself).

@@ -9,9 +9,11 @@
 <body>
   <header class="site-header">
     <a class="wordmark" href="index.html">Orbit</a>
-    <nav class="site-nav" aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="features.html">Features</a>
+      <a href="demo.html">Demo</a>
       <a href="pricing.html">Pricing</a>
       <a class="btn btn-primary" href="join.html">Join the beta</a>
     </nav>
@@ -29,5 +31,6 @@
       <div class="card stat"><strong>4 min</strong><span>to set up a board</span></div>
     </div>
   </main>
+  <script src="nav.js" defer></script>
 </body>
 </html>
