@@ -1,0 +1,77 @@
+PASS token --bg #FFF8EC
+PASS token --ink #1B2A41
+PASS token --primary #1F6F5B
+PASS token --accent #E07A3F
+PASS token --muted #6B5E45
+PASS token --card #FFFFFF
+PASS token --card-border #E8DCC4
+PASS colours
+PASS no hardcoded hex colours outside :root
+PASS index.html@1280 no console errors 
+PASS index.html@1280 no horizontal scroll (1280<=1280)
+PASS index.html active link: Home
+PASS index.html active link primary colour
+PASS index.html Join the beta hrefs join.html,join.html
+PASS index.html link index.html resolves
+PASS index.html link index.html resolves
+PASS index.html link features.html resolves
+PASS index.html link pricing.html resolves
+PASS index.html link join.html resolves
+PASS index.html link join.html resolves
+PASS index.html link features.html resolves
+PASS features.html@1280 no console errors 
+PASS features.html@1280 no horizontal scroll (1280<=1280)
+PASS features.html active link: Features
+PASS features.html active link primary colour
+PASS features.html Join the beta hrefs join.html
+PASS features.html link index.html resolves
+PASS features.html link index.html resolves
+PASS features.html link features.html resolves
+PASS features.html link pricing.html resolves
+PASS features.html link join.html resolves
+PASS six feature cards
+PASS 3x2 grid rows 230,230,230,436,436,436
+PASS pricing.html@1280 no console errors 
+PASS pricing.html@1280 no horizontal scroll (1280<=1280)
+PASS pricing.html active link: Pricing
+PASS pricing.html active link primary colour
+PASS pricing.html Join the beta hrefs join.html,join.html,join.html
+PASS pricing.html link index.html resolves
+PASS pricing.html link index.html resolves
+PASS pricing.html link features.html resolves
+PASS pricing.html link pricing.html resolves
+PASS pricing.html link join.html resolves
+PASS pricing.html link join.html resolves
+PASS pricing.html link join.html resolves
+PASS three plans @1280
+PASS Team badge
+PASS Team highlighted
+PASS Team 2px border
+PASS Contact sales mailto
+PASS join.html@1280 no console errors 
+PASS join.html@1280 no horizontal scroll (1280<=1280)
+PASS join.html active link: 
+PASS join.html Join the beta hrefs join.html
+PASS join.html link index.html resolves
+PASS join.html link index.html resolves
+PASS join.html link features.html resolves
+PASS join.html link pricing.html resolves
+PASS join.html link join.html resolves
+PASS index.html@360 no console errors 
+PASS index.html@360 no horizontal scroll (360<=360)
+PASS features.html@360 no console errors 
+PASS features.html@360 no horizontal scroll (360<=360)
+PASS features stack at 360
+PASS pricing.html@360 no console errors 
+PASS pricing.html@360 no horizontal scroll (360<=360)
+PASS three plans @360
+PASS join.html@360 no console errors 
+PASS join.html@360 no horizontal scroll (360<=360)
+PASS header identical across pages
+PASS empty -> error: Please enter a valid email address.
+PASS invalid format -> Please enter a valid email address.
+PASS free mail gmail.com -> Please use your work email.
+PASS free mail yahoo.com -> Please use your work email.
+PASS free mail hotmail.com -> Please use your work email.
+PASS valid work email -> success
+ALL PASSED
