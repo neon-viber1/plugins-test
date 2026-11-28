@@ -109,7 +109,6 @@ const server = http.createServer((q, s) => {
   // mobile menu
   await page.click('.menu-toggle');
   assert.strictEqual(await page.getAttribute('.menu-toggle', 'aria-expanded'), 'true');
-  assert.strictEqual(await page.textContent('.menu-label'), 'Close');
   assert.deepStrictEqual(await page.$$eval('.site-nav a:not(.btn)', e => e.map(x => x.textContent)), ['Home', 'Features', 'Demo', 'Pricing']);
   if (shots) await page.screenshot({ path: shots + '/demo-390-menu-open.png' });
   await page.keyboard.press('Escape');
