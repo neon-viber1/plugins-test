@@ -8,6 +8,7 @@
   --card-border: #E8DCC4;
   --input-border: #C9B99A;
   --error: #B3261E;
+  --column: #FBF1DF;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.4; }
@@ -52,9 +53,35 @@ a { color: inherit; text-decoration: none; }
 .error:empty { display: none; }
 .signup input[aria-invalid="true"] { border-color: var(--error); }
 .success:focus { outline: none; }
-input:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+input:focus-visible, .btn:focus-visible, .site-nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .success { margin: 0; font-size: 18px; font-weight: 600; color: var(--primary); }
 [hidden] { display: none !important; }
+.page-demo { margin-top: 40px; gap: 24px; }
+.demo-intro { display: flex; flex-direction: column; gap: 12px; }
+.demo-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.demo-status { font-weight: 500; color: var(--muted); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.demo-tabs { display: none; }
+.board { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.column { flex: 0 1 368px; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--column); border: 1px solid var(--card-border); border-radius: 16px; }
+.column-head { display: flex; align-items: center; gap: 8px; }
+.column-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.count { padding: 2px 8px; border-radius: 999px; background: var(--card-border); font-size: 12px; font-weight: 600; }
+.card-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.demo-card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; }
+.card-title { margin: 0; font-size: 16px; font-weight: 600; }
+.tags { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--card); }
+.tag-bug { background: var(--accent); }
+.tag-feature { background: var(--primary); }
+.tag-chore { background: var(--muted); }
+.tag-outline { background: transparent; border: 1px solid var(--card-border); color: var(--muted); font-weight: 500; }
+.tag-needs { border-color: var(--muted); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-small { padding: 8px 12px; min-height: 44px; border-width: 1px; border-radius: 8px; background: transparent; color: var(--primary); font-size: 14px; }
+.live { margin: 0; align-self: flex-start; padding: 10px 16px; background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; font-size: 14px; }
+.live:empty { display: none; }
+.demo-tab:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 960px) {
   .feature-grid, .plans { grid-template-columns: 1fr; }
 }
@@ -66,6 +93,21 @@ input:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); outline
   .page h1 { font-size: 30px; }
   .lead { font-size: 18px; }
   .signup { padding: 24px; }
+  .site-header { padding: 14px 16px; position: relative; }
+  .wordmark { font-size: 22px; }
+  .page-demo { margin-top: 24px; gap: 20px; padding: 0 16px 40px; }
+  .demo-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .demo-toolbar .btn { width: 100%; }
+  .demo-tabs { display: flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; }
+  .demo-tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .demo-tab .tab-count { font-weight: 500; color: var(--muted); }
+  .demo-tab[aria-selected="true"] { background: var(--primary); color: var(--card); }
+  .demo-tab[aria-selected="true"] .tab-count { color: var(--card); }
+  .board { display: block; }
+  .column { flex: none; width: 100%; padding: 0; background: transparent; border: 0; border-radius: 0; }
+  .column-head { display: none; }
+  .card-actions { flex-direction: column; }
+  .card-actions .btn { width: 100%; }
 }
 
 /* Header menu */

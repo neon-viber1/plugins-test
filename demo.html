@@ -18,10 +18,22 @@
       <a class="btn btn-primary" href="join.html">Join the beta</a>
     </nav>
   </header>
-  <main class="page">
-    <h1>Demo</h1>
-    <p class="lead">Coming soon.</p>
+  <main class="page page-demo">
+    <div class="demo-intro">
+      <h1>Try Orbit in your browser</h1>
+      <p class="lead">Move cards, run smart triage and reset whenever you like. Nothing leaves this page.</p>
+    </div>
+    <div class="demo-toolbar">
+      <button class="btn btn-primary" type="button" id="triage-btn">Run smart triage</button>
+      <button class="btn btn-outline" type="button" id="reset-btn">Reset demo</button>
+      <span class="demo-status" id="demo-status"></span>
+    </div>
+    <div class="demo-tabs" role="tablist" aria-label="Board columns" id="demo-tabs"></div>
+    <div class="board" id="board"></div>
+    <p class="live" id="live" role="status" aria-live="polite"></p>
+    <noscript><p class="lead">The demo board needs JavaScript.</p></noscript>
   </main>
   <script src="nav.js" defer></script>
+  <script src="demo.js"></script>
 </body>
 </html>
