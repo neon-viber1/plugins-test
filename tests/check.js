@@ -2,7 +2,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
-const pages = ['index.html', 'features.html', 'pricing.html', 'join.html'];
+const pages = ['index.html', 'features.html', 'pricing.html', 'join.html', 'demo.html'];
 const shotDir = process.env.SHOTS;
 let failed = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed++; };
@@ -36,7 +36,7 @@ const server = http.createServer((q, s) => {
       if (w === 1280) {
         headers.add(await pg.$eval('.site-header', h => h.innerHTML.replace(/\s*class="active" aria-current="page"/g, '').replace(/\s+/g, ' ')));
         const act = await pg.$$eval('.site-nav a[aria-current=page]', a => a.map(x => x.textContent));
-        ok(act.length === 1 && act[0] === { 'index.html': 'Home', 'features.html': 'Features', 'pricing.html': 'Pricing', 'join.html': '' }[p] || (p === 'join.html' && act.length === 0), `${p} active link: ${act}`);
+        ok(act.length === 1 && act[0] === { 'index.html': 'Home', 'features.html': 'Features', 'pricing.html': 'Pricing', 'join.html': '', 'demo.html': 'Demo' }[p] || (p === 'join.html' && act.length === 0), `${p} active link: ${act}`);
         if (act.length) ok(await pg.$eval('.site-nav a.active', a => getComputedStyle(a).color) === 'rgb(31, 111, 91)', `${p} active link primary colour`);
         const hrefs = await pg.$$eval('a', as => as.filter(a => a.textContent.trim() === 'Join the beta').map(a => a.getAttribute('href')));
         ok(hrefs.length > 0 && hrefs.every(h => h === 'join.html'), `${p} Join the beta hrefs ${hrefs}`);

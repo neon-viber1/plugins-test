@@ -9,9 +9,11 @@
 <body>
   <header class="site-header">
     <a class="wordmark" href="index.html">Orbit</a>
-    <nav class="site-nav" aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="features.html" class="active" aria-current="page">Features</a>
+      <a href="demo.html">Demo</a>
       <a href="pricing.html">Pricing</a>
       <a class="btn btn-primary" href="join.html">Join the beta</a>
     </nav>
@@ -27,5 +29,6 @@
       <article class="card feature"><span class="icon" aria-hidden="true"></span><h2>Audit log</h2><p>Every change, who made it and when.</p></article>
     </div>
   </main>
+  <script src="menu.js"></script>
 </body>
 </html>
