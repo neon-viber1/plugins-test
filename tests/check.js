@@ -72,10 +72,10 @@ const server = http.createServer((q, s) => {
   await submit(''); ok(await err() !== '' && await pg.isVisible('#signup-form'), 'empty -> error: ' + await err());
   await submit('not-an-email'); ok(await err() === 'Please enter a valid email address.', 'invalid format -> ' + await err());
   for (const d of ['gmail.com', 'yahoo.com', 'hotmail.com']) {
-    await submit('a@' + d); ok(await err() === 'Please use your work email.' && await pg.isVisible('#signup-form') && !await pg.isVisible('#signup-success'), `free mail ${d} -> ` + await err());
+    await submit('a@' + d); ok(await err() === 'Please use your work email.' && await pg.isVisible('#signup-form') && !await pg.isVisible('#success'), `free mail ${d} -> ` + await err());
   }
   await submit('jo@acme.io');
-  ok(!await pg.isVisible('#signup-form') && await pg.$eval('#signup-success', e => e.textContent) === "Thanks! We'll email you within 2 business days.", 'valid work email -> success');
+  ok(!await pg.isVisible('#signup-form') && await pg.$eval('#success', e => e.textContent) === "Thanks! We'll email you within 2 business days.", 'valid work email -> success');
   if (shotDir) { await pg.screenshot({ path: shotDir + '/join-success-1280.png' }); }
   await browser.close(); server.close();
   console.log(failed ? `${failed} FAILED` : 'ALL PASSED'); process.exit(failed ? 1 : 0);
