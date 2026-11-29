@@ -68,6 +68,10 @@ test('RULE-C-5 status and condition', () => {
     assert.strictEqual(r.errors.status, M.status);
     assert.strictEqual(r.record, null);
   }
+  const echoed = run({ status: 'Available' });
+  assert.strictEqual(echoed.valid, true);
+  assert.strictEqual(echoed.record.status, 'Available');
+  for (const s of ['available', 'Available ', 'Sold']) assert.strictEqual(run({ status: s }).errors.status, M.status, s);
   assert.strictEqual(run({ condition: 'Worn' }).record.condition, 'Worn');
   assert.strictEqual(run({ condition: '' }).record.condition, 'New');
   assert.strictEqual(run({ condition: 'Broken' }).errors.condition, M.condition);

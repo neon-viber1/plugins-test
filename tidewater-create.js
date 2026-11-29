@@ -58,7 +58,7 @@
     if (value === null) errors.purchaseValue = MSG.value;
     else if (value > HIGH_VALUE) warnings.push(MSG.highValue);
 
-    if (!isBlank(input.status)) errors.status = MSG.status;
+    if (!isBlank(input.status) && String(input.status) !== 'Available') errors.status = MSG.status;
 
     var condition = isBlank(input.condition) ? 'New' : String(input.condition);
     if (CONDITIONS.indexOf(condition) === -1) errors.condition = MSG.condition;
