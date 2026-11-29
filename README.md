@@ -19,6 +19,7 @@ Sources: Notion "Orbit beta signup card — requirements" (ORBIT-REQ-7) and Figm
 ## Tests
 
 - `node --test tests/validate.test.js tests/features-data.test.js tests/demo.test.js tests/changelog-data.test.js tests/customers-data.test.js tests/faq-data.test.js` — unit tests for `validateEmail`, the feature data, the demo board, changelog data and customer stories (moving, triage, counts, saved board).
+- `node --test tests/tidewater-create.test.js` — unit tests for `tidewater-create.js`, which validates a new Tidewater equipment record (RULE-C-1 to C-5, high-value warning). It only validates; it does not save.
 - `node tests/demo.e2e.test.js` — browser test of the demo page (needs Playwright; serves the repo itself).
 - `node tests/changelog.e2e.test.js` — browser test of the changelog page and the home page link (needs Playwright; serves the repo itself; `SHOTS=<dir>` saves screenshots).
 - `node tests/customers.e2e.test.js` — browser test of the customer stories page (needs Playwright; serves the repo itself; `SHOTS=<dir>` saves screenshots).
