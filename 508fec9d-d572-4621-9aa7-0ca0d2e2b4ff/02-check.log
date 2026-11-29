@@ -1,0 +1,414 @@
+PASS token --bg #FFF8EC
+PASS token --ink #1B2A41
+PASS token --primary #1F6F5B
+PASS token --accent #E07A3F
+PASS token --muted #6B5E45
+PASS token --card #FFFFFF
+PASS token --card-border #E8DCC4
+PASS colours
+PASS no hardcoded hex colours outside :root
+PASS index.html@1280 no console errors 
+PASS index.html@1280 no horizontal scroll (1280<=1280)
+PASS index.html active link: Home
+PASS index.html active link primary colour
+PASS index.html Join the beta hrefs join.html,join.html
+PASS index.html footer FAQ link
+PASS index.html no FAQ link in header
+PASS index.html link index.html resolves
+PASS index.html link index.html resolves
+PASS index.html link features.html resolves
+PASS index.html link demo.html resolves
+PASS index.html link customers.html resolves
+PASS index.html link pricing.html resolves
+PASS index.html link join.html resolves
+PASS index.html link join.html resolves
+PASS index.html link features.html resolves
+PASS index.html link changelog.html resolves
+PASS index.html link faq.html resolves
+PASS features.html@1280 no console errors 
+PASS features.html@1280 no horizontal scroll (1280<=1280)
+PASS features.html active link: Features
+PASS features.html active link primary colour
+PASS features.html Join the beta hrefs join.html
+PASS features.html footer FAQ link
+PASS features.html no FAQ link in header
+PASS features.html link index.html resolves
+PASS features.html link index.html resolves
+PASS features.html link features.html resolves
+PASS features.html link demo.html resolves
+PASS features.html link customers.html resolves
+PASS features.html link pricing.html resolves
+PASS features.html link join.html resolves
+PASS features.html link feature.html?f=live-boards resolves
+PASS features.html link feature.html?f=smart-triage resolves
+PASS features.html link feature.html?f=release-notes resolves
+PASS features.html link feature.html?f=integrations resolves
+PASS features.html link feature.html?f=roles-and-access resolves
+PASS features.html link feature.html?f=audit-log resolves
+PASS features.html link faq.html resolves
+PASS six feature cards
+PASS 3x2 grid rows 230,230,230,436,436,436
+PASS demo.html@1280 no console errors 
+PASS demo.html@1280 no horizontal scroll (1280<=1280)
+PASS demo.html active link: Demo
+PASS demo.html active link primary colour
+PASS demo.html Join the beta hrefs join.html
+PASS demo.html footer FAQ link
+PASS demo.html no FAQ link in header
+PASS demo.html link index.html resolves
+PASS demo.html link index.html resolves
+PASS demo.html link features.html resolves
+PASS demo.html link demo.html resolves
+PASS demo.html link customers.html resolves
+PASS demo.html link pricing.html resolves
+PASS demo.html link join.html resolves
+PASS demo.html link faq.html resolves
+PASS customers.html@1280 no console errors 
+PASS customers.html@1280 no horizontal scroll (1280<=1280)
+PASS customers.html active link: Customers
+PASS customers.html active link primary colour
+PASS customers.html Join the beta hrefs join.html
+PASS customers.html footer FAQ link
+PASS customers.html no FAQ link in header
+PASS customers.html link index.html resolves
+PASS customers.html link index.html resolves
+PASS customers.html link features.html resolves
+PASS customers.html link demo.html resolves
+PASS customers.html link customers.html resolves
+PASS customers.html link pricing.html resolves
+PASS customers.html link join.html resolves
+PASS customers.html link join.html?ref=stories resolves
+PASS customers.html link faq.html resolves
+PASS pricing.html@1280 no console errors 
+PASS pricing.html@1280 no horizontal scroll (1280<=1280)
+PASS pricing.html active link: Pricing
+PASS pricing.html active link primary colour
+PASS pricing.html Join the beta hrefs join.html,join.html,join.html
+PASS pricing.html footer FAQ link
+PASS pricing.html no FAQ link in header
+PASS pricing.html link index.html resolves
+PASS pricing.html link index.html resolves
+PASS pricing.html link features.html resolves
+PASS pricing.html link demo.html resolves
+PASS pricing.html link customers.html resolves
+PASS pricing.html link pricing.html resolves
+PASS pricing.html link join.html resolves
+PASS pricing.html link join.html resolves
+PASS pricing.html link join.html resolves
+PASS pricing.html link faq.html resolves
+PASS three plans @1280
+PASS Team badge
+PASS Team highlighted
+PASS Team 2px border
+PASS Contact sales mailto
+PASS join.html@1280 no console errors 
+PASS join.html@1280 no horizontal scroll (1280<=1280)
+PASS join.html active link: 
+PASS join.html Join the beta hrefs join.html
+PASS join.html footer FAQ link
+PASS join.html no FAQ link in header
+PASS join.html link index.html resolves
+PASS join.html link index.html resolves
+PASS join.html link features.html resolves
+PASS join.html link demo.html resolves
+PASS join.html link customers.html resolves
+PASS join.html link pricing.html resolves
+PASS join.html link join.html resolves
+PASS join.html link faq.html resolves
+PASS changelog.html@1280 no console errors 
+PASS changelog.html@1280 no horizontal scroll (1280<=1280)
+PASS changelog.html active link: 
+PASS changelog.html Join the beta hrefs join.html
+PASS changelog.html footer FAQ link
+PASS changelog.html no FAQ link in header
+PASS changelog.html link index.html resolves
+PASS changelog.html link index.html resolves
+PASS changelog.html link features.html resolves
+PASS changelog.html link demo.html resolves
+PASS changelog.html link customers.html resolves
+PASS changelog.html link pricing.html resolves
+PASS changelog.html link join.html resolves
+PASS changelog.html link #november-2026 resolves
+PASS changelog.html link #october-2026 resolves
+PASS changelog.html link join.html resolves
+PASS changelog.html link faq.html resolves
+PASS faq.html@1280 no console errors 
+PASS faq.html@1280 no horizontal scroll (1280<=1280)
+PASS faq.html active link: 
+PASS faq.html Join the beta hrefs join.html
+PASS faq.html footer FAQ link
+PASS faq.html no FAQ link in header
+PASS faq.html link index.html resolves
+PASS faq.html link index.html resolves
+PASS faq.html link features.html resolves
+PASS faq.html link demo.html resolves
+PASS faq.html link customers.html resolves
+PASS faq.html link pricing.html resolves
+PASS faq.html link join.html resolves
+PASS faq.html link join.html?ref=faq resolves
+PASS faq.html link faq.html resolves
+PASS feature.html?f=live-boards@1280 no console errors 
+PASS feature.html?f=live-boards@1280 no horizontal scroll (1280<=1280)
+PASS feature.html?f=live-boards active link: Features
+PASS feature.html?f=live-boards active link primary colour
+PASS feature.html?f=live-boards Join the beta hrefs join.html,join.html,join.html
+PASS feature.html?f=live-boards footer FAQ link
+PASS feature.html?f=live-boards no FAQ link in header
+PASS feature.html?f=live-boards link index.html resolves
+PASS feature.html?f=live-boards link index.html resolves
+PASS feature.html?f=live-boards link features.html resolves
+PASS feature.html?f=live-boards link demo.html resolves
+PASS feature.html?f=live-boards link customers.html resolves
+PASS feature.html?f=live-boards link pricing.html resolves
+PASS feature.html?f=live-boards link join.html resolves
+PASS feature.html?f=live-boards link features.html resolves
+PASS feature.html?f=live-boards link feature.html?f=smart-triage resolves
+PASS feature.html?f=live-boards link feature.html?f=release-notes resolves
+PASS feature.html?f=live-boards link join.html resolves
+PASS feature.html?f=live-boards link faq.html resolves
+PASS feature.html?f=live-boards link join.html resolves
+PASS feature.html?f=smart-triage@1280 no console errors 
+PASS feature.html?f=smart-triage@1280 no horizontal scroll (1280<=1280)
+PASS feature.html?f=smart-triage active link: Features
+PASS feature.html?f=smart-triage active link primary colour
+PASS feature.html?f=smart-triage Join the beta hrefs join.html,join.html,join.html
+PASS feature.html?f=smart-triage footer FAQ link
+PASS feature.html?f=smart-triage no FAQ link in header
+PASS feature.html?f=smart-triage link index.html resolves
+PASS feature.html?f=smart-triage link index.html resolves
+PASS feature.html?f=smart-triage link features.html resolves
+PASS feature.html?f=smart-triage link demo.html resolves
+PASS feature.html?f=smart-triage link customers.html resolves
+PASS feature.html?f=smart-triage link pricing.html resolves
+PASS feature.html?f=smart-triage link join.html resolves
+PASS feature.html?f=smart-triage link features.html resolves
+PASS feature.html?f=smart-triage link feature.html?f=live-boards resolves
+PASS feature.html?f=smart-triage link feature.html?f=integrations resolves
+PASS feature.html?f=smart-triage link join.html resolves
+PASS feature.html?f=smart-triage link faq.html resolves
+PASS feature.html?f=smart-triage link join.html resolves
+PASS feature.html?f=release-notes@1280 no console errors 
+PASS feature.html?f=release-notes@1280 no horizontal scroll (1280<=1280)
+PASS feature.html?f=release-notes active link: Features
+PASS feature.html?f=release-notes active link primary colour
+PASS feature.html?f=release-notes Join the beta hrefs join.html,join.html,join.html
+PASS feature.html?f=release-notes footer FAQ link
+PASS feature.html?f=release-notes no FAQ link in header
+PASS feature.html?f=release-notes link index.html resolves
+PASS feature.html?f=release-notes link index.html resolves
+PASS feature.html?f=release-notes link features.html resolves
+PASS feature.html?f=release-notes link demo.html resolves
+PASS feature.html?f=release-notes link customers.html resolves
+PASS feature.html?f=release-notes link pricing.html resolves
+PASS feature.html?f=release-notes link join.html resolves
+PASS feature.html?f=release-notes link features.html resolves
+PASS feature.html?f=release-notes link feature.html?f=live-boards resolves
+PASS feature.html?f=release-notes link feature.html?f=audit-log resolves
+PASS feature.html?f=release-notes link join.html resolves
+PASS feature.html?f=release-notes link faq.html resolves
+PASS feature.html?f=release-notes link join.html resolves
+PASS feature.html?f=integrations@1280 no console errors 
+PASS feature.html?f=integrations@1280 no horizontal scroll (1280<=1280)
+PASS feature.html?f=integrations active link: Features
+PASS feature.html?f=integrations active link primary colour
+PASS feature.html?f=integrations Join the beta hrefs join.html,join.html,join.html
+PASS feature.html?f=integrations footer FAQ link
+PASS feature.html?f=integrations no FAQ link in header
+PASS feature.html?f=integrations link index.html resolves
+PASS feature.html?f=integrations link index.html resolves
+PASS feature.html?f=integrations link features.html resolves
+PASS feature.html?f=integrations link demo.html resolves
+PASS feature.html?f=integrations link customers.html resolves
+PASS feature.html?f=integrations link pricing.html resolves
+PASS feature.html?f=integrations link join.html resolves
+PASS feature.html?f=integrations link features.html resolves
+PASS feature.html?f=integrations link feature.html?f=smart-triage resolves
+PASS feature.html?f=integrations link feature.html?f=roles-and-access resolves
+PASS feature.html?f=integrations link join.html resolves
+PASS feature.html?f=integrations link faq.html resolves
+PASS feature.html?f=integrations link join.html resolves
+PASS feature.html?f=roles-and-access@1280 no console errors 
+PASS feature.html?f=roles-and-access@1280 no horizontal scroll (1280<=1280)
+PASS feature.html?f=roles-and-access active link: Features
+PASS feature.html?f=roles-and-access active link primary colour
+PASS feature.html?f=roles-and-access Join the beta hrefs join.html,join.html,join.html
+PASS feature.html?f=roles-and-access footer FAQ link
+PASS feature.html?f=roles-and-access no FAQ link in header
+PASS feature.html?f=roles-and-access link index.html resolves
+PASS feature.html?f=roles-and-access link index.html resolves
+PASS feature.html?f=roles-and-access link features.html resolves
+PASS feature.html?f=roles-and-access link demo.html resolves
+PASS feature.html?f=roles-and-access link customers.html resolves
+PASS feature.html?f=roles-and-access link pricing.html resolves
+PASS feature.html?f=roles-and-access link join.html resolves
+PASS feature.html?f=roles-and-access link features.html resolves
+PASS feature.html?f=roles-and-access link feature.html?f=audit-log resolves
+PASS feature.html?f=roles-and-access link feature.html?f=integrations resolves
+PASS feature.html?f=roles-and-access link join.html resolves
+PASS feature.html?f=roles-and-access link faq.html resolves
+PASS feature.html?f=roles-and-access link join.html resolves
+PASS feature.html?f=audit-log@1280 no console errors 
+PASS feature.html?f=audit-log@1280 no horizontal scroll (1280<=1280)
+PASS feature.html?f=audit-log active link: Features
+PASS feature.html?f=audit-log active link primary colour
+PASS feature.html?f=audit-log Join the beta hrefs join.html,join.html,join.html
+PASS feature.html?f=audit-log footer FAQ link
+PASS feature.html?f=audit-log no FAQ link in header
+PASS feature.html?f=audit-log link index.html resolves
+PASS feature.html?f=audit-log link index.html resolves
+PASS feature.html?f=audit-log link features.html resolves
+PASS feature.html?f=audit-log link demo.html resolves
+PASS feature.html?f=audit-log link customers.html resolves
+PASS feature.html?f=audit-log link pricing.html resolves
+PASS feature.html?f=audit-log link join.html resolves
+PASS feature.html?f=audit-log link features.html resolves
+PASS feature.html?f=audit-log link feature.html?f=roles-and-access resolves
+PASS feature.html?f=audit-log link feature.html?f=release-notes resolves
+PASS feature.html?f=audit-log link join.html resolves
+PASS feature.html?f=audit-log link faq.html resolves
+PASS feature.html?f=audit-log link join.html resolves
+PASS index.html@360 no console errors 
+PASS index.html@360 no horizontal scroll (360<=360)
+PASS features.html@360 no console errors 
+PASS features.html@360 no horizontal scroll (360<=360)
+PASS features stack at 360
+PASS demo.html@360 no console errors 
+PASS demo.html@360 no horizontal scroll (360<=360)
+PASS customers.html@360 no console errors 
+PASS customers.html@360 no horizontal scroll (360<=360)
+PASS pricing.html@360 no console errors 
+PASS pricing.html@360 no horizontal scroll (360<=360)
+PASS three plans @360
+PASS join.html@360 no console errors 
+PASS join.html@360 no horizontal scroll (360<=360)
+PASS changelog.html@360 no console errors 
+PASS changelog.html@360 no horizontal scroll (360<=360)
+PASS faq.html@360 no console errors 
+PASS faq.html@360 no horizontal scroll (360<=360)
+PASS feature.html?f=live-boards@360 no console errors 
+PASS feature.html?f=live-boards@360 no horizontal scroll (360<=360)
+PASS feature.html?f=smart-triage@360 no console errors 
+PASS feature.html?f=smart-triage@360 no horizontal scroll (360<=360)
+PASS feature.html?f=release-notes@360 no console errors 
+PASS feature.html?f=release-notes@360 no horizontal scroll (360<=360)
+PASS feature.html?f=integrations@360 no console errors 
+PASS feature.html?f=integrations@360 no horizontal scroll (360<=360)
+PASS feature.html?f=roles-and-access@360 no console errors 
+PASS feature.html?f=roles-and-access@360 no horizontal scroll (360<=360)
+PASS feature.html?f=audit-log@360 no console errors 
+PASS feature.html?f=audit-log@360 no horizontal scroll (360<=360)
+PASS header identical across pages
+PASS six feature cards link to detail pages feature.html?f=live-boards,feature.html?f=smart-triage,feature.html?f=release-notes,feature.html?f=integrations,feature.html?f=roles-and-access,feature.html?f=audit-log
+PASS feature cards are keyboard focusable
+PASS live-boards title Live boards · Orbit
+PASS live-boards h1
+PASS live-boards lead
+PASS live-boards breadcrumb
+PASS live-boards steps
+PASS live-boards questions
+PASS live-boards related feature.html?f=smart-triage|Smart triage,feature.html?f=release-notes|Release notes
+PASS live-boards first question open
+PASS live-boards aria-controls resolve
+PASS live-boards one open at a time
+PASS live-boards answer shown only for open row
+PASS live-boards answer text
+PASS live-boards@1280 no sticky bar
+PASS live-boards@1280 no menu button
+PASS smart-triage title Smart triage · Orbit
+PASS smart-triage h1
+PASS smart-triage lead
+PASS smart-triage breadcrumb
+PASS smart-triage steps
+PASS smart-triage questions
+PASS smart-triage related feature.html?f=live-boards|Live boards,feature.html?f=integrations|Integrations
+PASS smart-triage first question open
+PASS smart-triage aria-controls resolve
+PASS smart-triage one open at a time
+PASS smart-triage answer shown only for open row
+PASS smart-triage answer text
+PASS smart-triage@1280 no sticky bar
+PASS smart-triage@1280 no menu button
+PASS release-notes title Release notes · Orbit
+PASS release-notes h1
+PASS release-notes lead
+PASS release-notes breadcrumb
+PASS release-notes steps
+PASS release-notes questions
+PASS release-notes related feature.html?f=live-boards|Live boards,feature.html?f=audit-log|Audit log
+PASS release-notes first question open
+PASS release-notes aria-controls resolve
+PASS release-notes one open at a time
+PASS release-notes answer shown only for open row
+PASS release-notes answer text
+PASS release-notes@1280 no sticky bar
+PASS release-notes@1280 no menu button
+PASS integrations title Integrations · Orbit
+PASS integrations h1
+PASS integrations lead
+PASS integrations breadcrumb
+PASS integrations steps
+PASS integrations questions
+PASS integrations related feature.html?f=smart-triage|Smart triage,feature.html?f=roles-and-access|Roles and access
+PASS integrations first question open
+PASS integrations aria-controls resolve
+PASS integrations one open at a time
+PASS integrations answer shown only for open row
+PASS integrations answer text
+PASS integrations@1280 no sticky bar
+PASS integrations@1280 no menu button
+PASS roles-and-access title Roles and access · Orbit
+PASS roles-and-access h1
+PASS roles-and-access lead
+PASS roles-and-access breadcrumb
+PASS roles-and-access steps
+PASS roles-and-access questions
+PASS roles-and-access related feature.html?f=audit-log|Audit log,feature.html?f=integrations|Integrations
+PASS roles-and-access first question open
+PASS roles-and-access aria-controls resolve
+PASS roles-and-access one open at a time
+PASS roles-and-access answer shown only for open row
+PASS roles-and-access answer text
+PASS roles-and-access@1280 no sticky bar
+PASS roles-and-access@1280 no menu button
+PASS audit-log title Audit log · Orbit
+PASS audit-log h1
+PASS audit-log lead
+PASS audit-log breadcrumb
+PASS audit-log steps
+PASS audit-log questions
+PASS audit-log related feature.html?f=roles-and-access|Roles and access,feature.html?f=release-notes|Release notes
+PASS audit-log first question open
+PASS audit-log aria-controls resolve
+PASS audit-log one open at a time
+PASS audit-log answer shown only for open row
+PASS audit-log answer text
+PASS audit-log@1280 no sticky bar
+PASS audit-log@1280 no menu button
+PASS related link opens its page
+PASS not found title ?f=nope
+PASS not found content ?f=nope
+PASS not found title 
+PASS not found content 
+PASS not found title ?f=constructor
+PASS not found content ?f=constructor
+PASS feature.html?f=audit-log@360 menu button shown, links hidden
+PASS feature.html?f=audit-log collapsed
+PASS feature.html?f=audit-log menu opens
+PASS feature.html?f=audit-log Escape closes and refocuses button
+PASS feature.html?f=audit-log keyboard opens
+PASS index.html@360 menu button shown, links hidden
+PASS index.html collapsed
+PASS index.html menu opens
+PASS index.html Escape closes and refocuses button
+PASS index.html keyboard opens
+PASS choosing a link closes the menu
+PASS sticky bar visible @360
+PASS sticky bar fixed
+PASS sticky bar does not cover last content (-171.90625)
+PASS empty -> error: Please enter your work email.
+PASS invalid format -> Please enter a valid email address.
+PASS free mail gmail.com -> Please use your work email.
+PASS free mail yahoo.com -> Please use your work email.
+PASS free mail hotmail.com -> Please use your work email.
+PASS valid work email -> success
+ALL PASSED
