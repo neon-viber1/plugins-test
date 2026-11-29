@@ -3,7 +3,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
 const slugs = ['live-boards', 'smart-triage', 'release-notes', 'integrations', 'roles-and-access', 'audit-log'];
-const pages = ['index.html', 'features.html', 'demo.html', 'pricing.html', 'join.html', 'changelog.html', 'feature.html?f=live-boards'];
+const pages = ['index.html', 'features.html', 'demo.html', 'customers.html', 'pricing.html', 'join.html', 'changelog.html', 'feature.html?f=live-boards'];
 const detailPages = slugs.map(s => 'feature.html?f=' + s);
 const allPages = [...new Set([...pages, ...detailPages])];
 const html = f => f.split('?')[0];
@@ -110,13 +110,13 @@ async function detailChecks(browser, base) {
       if (w === 1280) {
         headers.add(await pg.$eval('.site-header', h => h.innerHTML.replace(/\s*class="active" aria-current="page"/g, '').replace(/\s+/g, ' ')));
         const act = await pg.$$eval('.site-nav a[aria-current=page]', a => a.map(x => x.textContent));
-        ok(act.length === 1 && act[0] === { 'index.html': 'Home', 'features.html': 'Features', 'demo.html': 'Demo', 'pricing.html': 'Pricing', 'join.html': '', 'changelog.html': '', 'feature.html': 'Features' }[html(p)] || ((p === 'join.html' || p === 'changelog.html') && act.length === 0), `${p} active link: ${act}`);
+        ok(act.length === 1 && act[0] === { 'index.html': 'Home', 'features.html': 'Features', 'demo.html': 'Demo', 'customers.html': 'Customers', 'pricing.html': 'Pricing', 'join.html': '', 'changelog.html': '', 'feature.html': 'Features' }[html(p)] || ((p === 'join.html' || p === 'changelog.html') && act.length === 0), `${p} active link: ${act}`);
         if (act.length) ok(await pg.$eval('.site-nav a.active', a => getComputedStyle(a).color) === 'rgb(31, 111, 91)', `${p} active link primary colour`);
         const hrefs = await pg.$$eval('a', as => as.filter(a => a.textContent.trim() === 'Join the beta').map(a => a.getAttribute('href')));
         ok(hrefs.length > 0 && hrefs.every(h => h === 'join.html'), `${p} Join the beta hrefs ${hrefs}`);
         // internal links resolve
         for (const h of await pg.$$eval('a[href]', as => as.map(a => a.getAttribute('href')).filter(h => !h.startsWith('mailto:'))))
-          ok(pages.includes(h) || detailPages.includes(h) || h === 'features.html' || h === 'changelog.html' || h.startsWith('#'), `${p} link ${h} resolves`);
+          ok(pages.includes(h) || detailPages.includes(h) || h === 'features.html' || h === 'changelog.html' || h === 'join.html?ref=stories' || h.startsWith('#'), `${p} link ${h} resolves`);
       }
       if (shotDir) await pg.screenshot({ path: `${shotDir}/${p.replace('.html', '').replace('?f=', '-')}-${w}.png`, fullPage: true });
       if (w === 1280 && p === 'features.html') {
