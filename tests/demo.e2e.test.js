@@ -109,7 +109,7 @@ const server = http.createServer((q, s) => {
   // mobile menu
   await page.click('.menu-toggle');
   assert.strictEqual(await page.getAttribute('.menu-toggle', 'aria-expanded'), 'true');
-  assert.deepStrictEqual(await page.$$eval('.site-nav a:not(.btn)', e => e.map(x => x.textContent)), ['Home', 'Features', 'Demo', 'Pricing']);
+  assert.deepStrictEqual(await page.$$eval('.site-nav a:not(.btn)', e => e.map(x => x.textContent)), ['Home', 'Features', 'Demo', 'Customers', 'Pricing']);
   if (shots) await page.screenshot({ path: shots + '/demo-390-menu-open.png' });
   await page.keyboard.press('Escape');
   assert.ok(!await page.isVisible('.site-nav'));

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit – Customer stories</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Orbit</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="demo.html">Demo</a>
+      <a href="customers.html" class="active" aria-current="page">Customers</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="btn btn-primary" href="join.html">Join the beta</a>
+    </nav>
+  </header>
+  <main class="page page-customers">
+    <div class="cu-intro">
+      <h1>Customer stories</h1>
+      <p class="lead">How teams use Orbit to plan, triage and ship.</p>
+    </div>
+    <div class="cl-chips" id="chips" role="group" aria-label="Filter by industry"></div>
+    <p class="cl-status" id="customers-status" role="status" aria-live="polite"></p>
+    <div class="story-grid" id="stories"></div>
+    <noscript><p class="lead">Turn on JavaScript to see the customer stories.</p></noscript>
+    <a class="btn btn-primary cu-apply" href="join.html?ref=stories">Apply to join</a>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="customers-data.js" defer></script>
+  <script src="customers.js" defer></script>
+</body>
+</html>
