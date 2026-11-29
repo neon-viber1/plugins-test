@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit – Frequently asked questions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Orbit</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="demo.html">Demo</a>
+      <a href="customers.html">Customers</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="btn btn-primary" href="join.html">Join the beta</a>
+    </nav>
+  </header>
+  <main class="page page-faq">
+    <h1>Frequently asked questions</h1>
+    <div class="faq-search">
+      <label for="faq-search">Search questions</label>
+      <input id="faq-search" type="search" autocomplete="off">
+    </div>
+    <p class="cl-status" id="faq-status" role="status" aria-live="polite">6 questions</p>
+    <div class="faq-items" id="faq-list"></div>
+    <p class="faq-empty" id="faq-empty" hidden>No questions match your search.</p>
+    <noscript><p class="lead">Turn on JavaScript to see the questions.</p></noscript>
+    <section class="faq-more" aria-labelledby="faq-more-title">
+      <h2 id="faq-more-title">Still have questions?</h2>
+      <a class="btn faq-join" href="join.html?ref=faq">Join the beta to ask us</a>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="faq.html" aria-current="page">FAQ</a></footer>
+  <script src="nav.js" defer></script>
+  <script src="faq-data.js" defer></script>
+  <script src="faq.js" defer></script>
+</body>
+</html>
