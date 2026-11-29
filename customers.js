@@ -31,9 +31,9 @@
       card.appendChild(el('p', 'story-result', s.result));
       var bq = el('blockquote', 'story-quote');
       bq.appendChild(el('p', null, '“' + s.quote + '”'));
-      var cite = el('cite', null, s.person);
       var foot = el('footer', null);
-      foot.appendChild(cite);
+      foot.appendChild(document.createTextNode('— '));
+      foot.appendChild(el('cite', null, s.person));
       foot.appendChild(document.createTextNode(', ' + s.role));
       bq.appendChild(foot);
       card.appendChild(bq);

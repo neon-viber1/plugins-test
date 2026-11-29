@@ -34,6 +34,12 @@ const server = http.createServer((q, s) => {
     const page = await open(w);
     assert.deepStrictEqual(await page.$$eval('.site-nav a', a => a.map(x => x.textContent)), ['Home', 'Features', 'Demo', 'Customers', 'Pricing', 'Join the beta']);
     assert.strictEqual(await page.$eval('.site-nav a[aria-current=page]', a => a.textContent), 'Customers');
+    assert.strictEqual(await page.$eval('h1', e => e.textContent), 'Teams shipping with Orbit');
+    assert.deepStrictEqual(await page.$$eval('.avatar', a => a.map(x => x.getBoundingClientRect().width + 'x' + x.getBoundingClientRect().height)), ['44x44', '44x44', '44x44']);
+    assert.strictEqual(await page.$eval('.story-metric', e => getComputedStyle(e).fontSize), w === 1280 ? '32px' : '28px');
+    assert.strictEqual(await page.$eval('.story', e => Math.round(e.getBoundingClientRect().width)), w === 1280 ? 352 : 358);
+    assert.strictEqual(await page.$eval('.story-quote', e => getComputedStyle(e).borderLeftWidth), '3px');
+    assert.strictEqual(await page.$eval('.cu-band h2', e => e.textContent), 'Become a design partner');
     assert.deepStrictEqual(await names(page), ['Northwind Logistics', 'Fernhill Clinics', 'Bluepeak Studio']);
     assert.strictEqual(await page.textContent('#customers-status'), '3 stories');
     assert.strictEqual(await page.$$eval('img, svg image, script[src^=http]', e => e.length), 0);
@@ -46,10 +52,17 @@ const server = http.createServer((q, s) => {
       const tops = await page.$$eval('.story', e => e.map(x => Math.round(x.getBoundingClientRect().top)));
       assert.strictEqual(new Set(tops).size, 1, 'three columns on desktop');
       assert.ok(!await page.isVisible('.menu-toggle'));
+      assert.deepStrictEqual(await page.$$eval('.story', e => e.map(x => Math.round(x.getBoundingClientRect().width))), [352, 352, 352]);
+      const gap = await page.$$eval('.story', e => Math.round(e[1].getBoundingClientRect().left - e[0].getBoundingClientRect().right));
+      assert.strictEqual(gap, 48);
     } else {
       const lefts = await page.$$eval('.story', e => e.map(x => Math.round(x.getBoundingClientRect().left)));
       assert.strictEqual(new Set(lefts).size, 1, 'stories stack on mobile');
       assert.ok(await page.$$eval('.chip', c => c.every(x => x.getBoundingClientRect().height >= 44)));
+      const tops = await page.$$eval('.chip', c => c.map(x => Math.round(x.getBoundingClientRect().top)));
+      assert.strictEqual(new Set(tops).size, 1, 'chips stay on one line');
+      const bw = await page.$eval('.cu-apply', e => [Math.round(e.getBoundingClientRect().width), Math.round(e.parentElement.getBoundingClientRect().width)]);
+      assert.ok(bw[0] > bw[1] - 70, 'Apply to join is full width in the band');
       await page.click('.menu-toggle');
       assert.ok(await page.isVisible('.site-nav a >> text=Customers'), 'Customers in mobile menu');
       await page.click('.menu-toggle');
